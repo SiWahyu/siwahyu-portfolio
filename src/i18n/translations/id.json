@@ -9,7 +9,9 @@
       "journey": "Journey",
       "contact": "Contact"
     },
-    "openMenu": "Buka menu utama"
+    "openMenu": "Buka menu utama",
+    "closeMenu": "Tutup menu utama",
+    "primary": "Navigasi utama"
   },
   "hero": {
     "greeting": "Hey There",

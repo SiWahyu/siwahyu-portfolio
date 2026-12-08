@@ -9,7 +9,9 @@
       "journey": "Journey",
       "contact": "Contact"
     },
-    "openMenu": "Open main menu"
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu",
+    "primary": "Primary navigation"
   },
   "hero": {
     "greeting": "Hey There",
