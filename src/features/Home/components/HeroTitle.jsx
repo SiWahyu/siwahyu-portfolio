@@ -3,32 +3,37 @@ import { useTranslation } from "react-i18next";
 
 const HeroTitle = () => {
   const { t } = useTranslation();
+
   return (
-    <div className="flex flex-col space-y-3 font-space">
-      <h1 className="flex flex-row items-center justify-center gap-2 text-3xl font-bold text-white lg:justify-start md:text-4xl">
-        {t("hero.greeting")}
+    <div className="font-space">
+      <p className="flex items-center justify-center gap-2 text-sm font-medium tracking-[0.16em] text-star-muted lg:justify-start">
+        <span>{t("hero.greeting")}</span>
         <img
           src="/images/hello.gif"
-          className="-mt-2 w-14"
-          alt="hello"
-          width={56}
+          alt=""
+          width={32}
+          height={32}
+          className="w-8 -translate-y-0.5 select-none"
         />
-        {t("hero.iam")}
+      </p>
+
+      <h1 className="name-glow text-cosmic text-[clamp(2.6rem,7.5vw,6.25rem)] font-bold leading-[1.25] tracking-[-0.03em]">
+        {t("nav.title")}
       </h1>
-      <div className="flex flex-col space-y-2 text-4xl md:text-5xl">
-        <h2 className="font-bold tracking-wider text-white">SiWahyu</h2>
-        <h2 className="font-bold text-white h-[60px]  w-full">
+
+      <div className="flex flex-wrap items-baseline justify-center mt-4 text-lg gap-x-2 gap-y-1 font-body text-star-muted sm:text-xl lg:justify-start">
+        <span className="text-star-muted/90">{t("hero.iam")}</span>
+        <span className="text-xl font-semibold font-space text-aurora sm:text-2xl">
           <TextType
             text={t("hero.roles", { returnObjects: true })}
             typingSpeed={85}
             pauseDuration={1500}
             showCursor
             cursorCharacter="▎"
-            texts={t("hero.textType", { returnObjects: true })}
-            deletingSpeed={50}
+            deletingSpeed={45}
             cursorBlinkDuration={0.5}
           />
-        </h2>
+        </span>
       </div>
     </div>
   );

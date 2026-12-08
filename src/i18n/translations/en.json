@@ -22,12 +22,48 @@
       "Welcome to React Bits! Good to see you!",
       "Build some amazing experiences!"
     ],
-    "cta": "About Me"
+    "tagline": "I build reliable backends and clean, thoughtful interfaces — turning ideas into products people actually use.",
+    "status": "Open to work",
+    "cta": "About Me",
+    "ctaProjects": "View projects",
+    "scroll": "Scroll to explore"
   },
   "about": {
     "label": "Who am I",
     "title": "About Me",
-    "desc": "Hi, I'm Wahyu, a graduate of vocational high school majoring in Software Engineering. I have a strong interest in IT, specifically in Backend Development & Web Development."
+    "desc": "Hi, I'm Wahyu, a graduate of vocational high school majoring in Software Engineering. I have a strong interest in IT, specifically in Backend Development & Web Development.",
+    "status": "Open to work",
+    "manifest": {
+      "name": "Name",
+      "base": "Based in",
+      "education": "Education",
+      "focus": "Focus"
+    },
+    "nameValue": "Wahyu Firman",
+    "baseValue": "Indonesia",
+    "educationValue": "SMK Citra Negara — Software Engineering, 2021–2024",
+    "focusValue": "Backend & Web Development",
+    "trajectory": {
+      "label": "Trajectory",
+      "title": "How I got here",
+      "items": [
+        {
+          "year": "2020",
+          "title": "First line of code",
+          "desc": "Started learning HTML and CSS on my own after graduating junior high."
+        },
+        {
+          "year": "2021–2024",
+          "title": "Software Engineering at SMK Citra Negara",
+          "desc": "Studied web programming, databases, and algorithm logic — and built a student attendance app for the final competency exam."
+        },
+        {
+          "year": "Now",
+          "title": "Exploring React, Next.js & Go",
+          "desc": "Deepening modern web development, solving problems independently, and building projects for the portfolio."
+        }
+      ]
+    }
   },
   "tech": {
     "title": "Tech Stack"

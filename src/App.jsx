@@ -8,6 +8,9 @@ import "@fontsource/chakra-petch/latin-400.css";
 import "@fontsource/chakra-petch/latin-500.css";
 import "@fontsource/chakra-petch/latin-600.css";
 import "@fontsource/chakra-petch/latin-700.css";
+import "@fontsource/space-grotesk/latin-400.css";
+import "@fontsource/space-grotesk/latin-500.css";
+import "@fontsource/space-grotesk/latin-600.css";
 import Project from "./features/Project/Project";
 import Contact from "./features/Contact/Contact";
 import Journey from "./features/Journey/Journey";
@@ -73,7 +76,11 @@ techRef={techRef}
             activeSection={activeSection}
             setActiveSection={setActiveSection}
           />
-          <Hero aboutRef={aboutRef} heroRef={heroRef} />
+          <Hero
+            aboutRef={aboutRef}
+            heroRef={heroRef}
+            projectRef={projectRef}
+          />
           <About aboutRef={aboutRef} />
           <Tech techRef={techRef} />
           <Project projectRef={projectRef} />

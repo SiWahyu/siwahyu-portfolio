@@ -22,12 +22,48 @@
       "Selamat datang di React Bits! Senang kamu datang!",
       "Bangun pengalaman yang menakutkan!"
     ],
-    "cta": "Tentang Saya"
+    "tagline": "Saya membangun backend yang andal dan antarmuka yang bersih — mengubah ide menjadi produk yang benar-benar dipakai.",
+    "status": "Terbuka untuk peluang",
+    "cta": "Tentang Saya",
+    "ctaProjects": "Lihat project",
+    "scroll": "Gulir ke bawah"
   },
   "about": {
     "label": "Who am I",
     "title": "Tentang Saya",
-    "desc": "Halo, saya Wahyu seorang lulusan SMK jurusan Rekayasa Perangkat Lunak. Saya memiliki minat dalam bidang IT khusus nya di bidang Backend Developer & Web Developer."
+    "desc": "Halo, saya Wahyu seorang lulusan SMK jurusan Rekayasa Perangkat Lunak. Saya memiliki minat dalam bidang IT khusus nya di bidang Backend Developer & Web Developer.",
+    "status": "Terbuka untuk peluang",
+    "manifest": {
+      "name": "Nama",
+      "base": "Domisili",
+      "education": "Pendidikan",
+      "focus": "Fokus"
+    },
+    "nameValue": "Wahyu Firman",
+    "baseValue": "Indonesia",
+    "educationValue": "SMK Citra Negara — Rekayasa Perangkat Lunak, 2021–2024",
+    "focusValue": "Backend & Web Development",
+    "trajectory": {
+      "label": "Lintasan",
+      "title": "Perjalanan sampai di sini",
+      "items": [
+        {
+          "year": "2020",
+          "title": "Baris kode pertama",
+          "desc": "Mulai belajar HTML dan CSS secara otodidak setelah lulus SMP."
+        },
+        {
+          "year": "2021–2024",
+          "title": "Rekayasa Perangkat Lunak di SMK Citra Negara",
+          "desc": "Mendalami pemrograman web, database, dan logika algoritma — lalu membangun aplikasi presensi siswa untuk uji kompetensi."
+        },
+        {
+          "year": "Sekarang",
+          "title": "Menjelajahi React, Next.js & Go",
+          "desc": "Mendalami pengembangan web modern, membiasakan debugging mandiri, dan terus membangun project untuk portfolio."
+        }
+      ]
+    }
   },
   "tech": {
     "title": "Tech Stack"
