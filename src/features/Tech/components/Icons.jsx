@@ -3,70 +3,70 @@ const Icons = {
     <img
       src="https://skillicons.dev/icons?i=js"
       alt="JavaScript"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   php: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=php"
       alt="PHP"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   tailwind: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=tailwind"
       alt="Tailwind CSS"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   go: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=go"
       alt="go"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   laravel: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=laravel"
       alt="Laravel"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   react: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=react"
       alt="React"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   next: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=nextjs"
       alt="Next.js"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   mysql: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=mysql"
       alt="MySQL"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   postgre: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=postgres"
       alt="PostgreSQL"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
   github: ({ className }) => (
     <img
       src="https://skillicons.dev/icons?i=github"
       alt="github"
-      className={`size-10 ${className ?? ""}`}
+      className={`tn-icon ${className ?? ""}`}
     />
   ),
 };

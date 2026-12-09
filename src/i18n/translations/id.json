@@ -68,7 +68,14 @@
     }
   },
   "tech": {
-    "title": "Tech Stack"
+    "label": "Teknologi",
+    "title": "Tech Stack",
+    "intro": "Peta alat yang saya pakai, terhubung sesuai peran masing-masing.",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "data": "Database & Tools"
+    }
   },
   "project": {
     "label": "What I've built",

@@ -68,7 +68,14 @@
     }
   },
   "tech": {
-    "title": "Tech Stack"
+    "label": "The stack",
+    "title": "Tech Stack",
+    "intro": "A map of the tools I build with, wired by the job each one does.",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "data": "Database & Tools"
+    }
   },
   "project": {
     "label": "What I've built",

@@ -1,119 +1,70 @@
-import { useRef } from "react";
+import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { AnimatedBeam } from "@/components/ui/animated-beam";
-import { ShineBorder } from "@/components/ui/shine-border";
-import Icons from "./components/Icons";
-import Circle from "./components/Circle";
-import { motion, useInView } from "motion/react";
-import { fadeUp, viewport } from "@/lib/motion";
+import { easeOut, viewport } from "@/lib/motion";
+import TechNetwork from "./components/TechNetwork";
+import "./tech.css";
 
-const beamConfig = [
-  { curvature: -75, endYOffset: -10 },
-  { curvature: -100, endYOffset: -5 },
-  { curvature: 0, endYOffset: 0 },
-  { curvature: 100, endYOffset: 5 },
-  { curvature: 75, endYOffset: 10 },
-];
-
-const leftTech = ["php", "javascript", "go", "tailwind", "mysql"];
-const rightTech = ["laravel", "react", "next", "postgre", "github"];
+const headerReveal = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: easeOut },
+  },
+};
 
 export default function Tech({ techRef }) {
   const { t } = useTranslation();
-  const containerRef = useRef(null);
-  const centerRef = useRef(null);
-  const leftRefs = useRef(leftTech.map(() => ({ current: null })));
-  const rightRefs = useRef(rightTech.map(() => ({ current: null })));
-  const beamsActive = useInView(containerRef, { amount: 0.05 });
 
   return (
-    <div className="flex items-center h-screen scroll-mt-24" ref={techRef}>
-      <motion.div
-        className="relative flex h-[500px] w-full items-center justify-center overflow-hidden p-10"
-        ref={containerRef}
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewport}
+    <section
+      ref={techRef}
+      id="tech"
+      aria-labelledby="tech-title"
+      className="relative w-full px-6 py-24 scroll-mt-24 sm:px-8 md:py-28 lg:px-16"
+    >
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        aria-hidden="true"
       >
-        <div className="flex items-center justify-between w-full max-w-5xl">
-          {/* kiri */}
-          <div className="flex flex-col items-center gap-6">
-            {leftTech.map((tech, i) => (
-              <Circle
-                key={tech}
-                ref={(el) => {
-                  leftRefs.current[i].current = el;
-                }}
-              >
-                {(() => {
-                  const Icon = Icons[tech];
-                  return <Icon />;
-                })()}
-              </Circle>
-            ))}
-          </div>
+        <div className="absolute h-72 w-72 rounded-full blur-2xl left-[8%] top-24 bg-[radial-gradient(circle,rgba(34,211,238,0.1),transparent_65%)]" />
+        <div className="absolute w-80 h-80 rounded-full blur-2xl right-[4%] bottom-10 bg-[radial-gradient(circle,rgba(255,208,161,0.06),transparent_65%)]" />
+      </div>
 
-          {/* tengah */}
-          <div className="flex items-center justify-center">
-            <Circle
-              ref={centerRef}
-              static
-              className="relative w-auto p-6 overflow-hidden font-bold bg-black rounded-full font-space"
+      <div className="relative max-w-6xl mx-auto">
+        <motion.header
+          variants={headerReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          className="border-b pb-7 border-white/10 md:flex md:items-end md:justify-between md:gap-10"
+        >
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
+              {t("tech.label")}
+            </p>
+            <h2
+              id="tech-title"
+              className="name-glow text-cosmic mt-3 font-space text-[clamp(3rem,9vw,6.25rem)] font-bold leading-[0.92] tracking-[-0.03em]"
             >
-              <ShineBorder
-                shineColor={["#ffaa40", "#9c40ff", "#3b82f6"]}
-                borderWidth={3}
-                style={{ position: "absolute", top: 0, left: 0 }}
-              />
               {t("tech.title")}
-            </Circle>
+            </h2>
           </div>
+          <p className="max-w-xs mt-4 text-sm leading-relaxed md:text-right text-star-muted md:mt-0">
+            {t("tech.intro")}
+          </p>
+        </motion.header>
 
-          {/* kanan */}
-          <div className="flex flex-col items-center gap-6">
-            {rightTech.map((tech, i) => (
-              <Circle
-                key={tech}
-                ref={(el) => {
-                  rightRefs.current[i].current = el;
-                }}
-              >
-                {(() => {
-                  const Icon = Icons[tech];
-                  return <Icon />;
-                })()}
-              </Circle>
-            ))}
-          </div>
-        </div>
-
-        {/* animasi dari kiri ke tengah */}
-        {leftTech.map((tech, i) => (
-          <AnimatedBeam
-            key={`left-${tech}`}
-            containerRef={containerRef}
-            fromRef={leftRefs.current[i]}
-            toRef={centerRef}
-            curvature={beamConfig[i].curvature}
-            endYOffset={beamConfig[i].endYOffset}
-            active={beamsActive}
-          />
-        ))}
-
-        {/* animasi dari kanan ke tengah */}
-        {rightTech.map((tech, i) => (
-          <AnimatedBeam
-            key={`right-${tech}`}
-            containerRef={containerRef}
-            fromRef={rightRefs.current[i]}
-            toRef={centerRef}
-            curvature={beamConfig[i].curvature}
-            endYOffset={beamConfig[i].endYOffset}
-            active={beamsActive}
-          />
-        ))}
-      </motion.div>
-    </div>
+        <motion.div
+          className="mt-10 md:mt-14"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewport}
+          transition={{ duration: 0.7, ease: easeOut, delay: 0.1 }}
+        >
+          <TechNetwork />
+        </motion.div>
+      </div>
+    </section>
   );
 }
