@@ -88,6 +88,17 @@
       "inProgress": "Dalam pengembangan",
       "sourceCode": "Explore source code"
     },
+    "ui": {
+      "mission": "Misi",
+      "archive": "Arsip misi",
+      "payload": "Teknologi",
+      "liveDemo": "Demo langsung",
+      "screens": "tangkapan",
+      "previous": "Gambar sebelumnya",
+      "next": "Gambar berikutnya",
+      "close": "Tutup pratinjau",
+      "preview": "Pratinjau"
+    },
     "items": [
       {
         "name": "Clone Instagram",

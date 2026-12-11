@@ -1,0 +1,15 @@
+{
+ "url": "http://localhost:5180/",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 8445,
+   "screens": 9.38,
+   "sections": [],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-10T14:38:06.135Z"
+}

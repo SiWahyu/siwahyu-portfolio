@@ -88,6 +88,17 @@
       "inProgress": "In development",
       "sourceCode": "Explore source code"
     },
+    "ui": {
+      "mission": "Mission",
+      "archive": "Mission archive",
+      "payload": "Tech payload",
+      "liveDemo": "Live demo",
+      "screens": "screens",
+      "previous": "Previous image",
+      "next": "Next image",
+      "close": "Close preview",
+      "preview": "Preview"
+    },
     "items": [
       {
         "name": "Instagram Clone",

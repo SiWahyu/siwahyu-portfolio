@@ -1,10 +1,7 @@
 import siwahyuImage from "../../../assets/siwahyu.webp";
 import { motion } from "motion/react";
-import { useTranslation } from "react-i18next";
 
 const HeroImage = () => {
-  const { t } = useTranslation();
-
   return (
     <div className="relative mx-auto aspect-square w-[min(68vw,20rem)] sm:w-[min(64vw,22rem)] lg:w-[26rem]">
       {/* ambient glow */}
