@@ -1,9 +1,7 @@
 import CardSocialMedia from "./components/CardSocialMedia";
 import EmailCopy from "./components/EmailCopy";
-import { motion } from "motion/react";
-import { easeOut, fadeUp, viewport } from "@/lib/motion";
-import { GithubIcon, Instagram, LinkedinIcon, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import "./contact.css";
 
 export default function Contact({ contactRef }) {
   const { t } = useTranslation();
@@ -12,63 +10,77 @@ export default function Contact({ contactRef }) {
     {
       name: t("contact.social.github"),
       link: t("contact.socialLinks.github"),
-      icon: <GithubIcon className="size-4.5" />,
     },
     {
       name: t("contact.social.linkedin"),
       link: t("contact.socialLinks.linkedin"),
-      icon: <LinkedinIcon className="size-4.5" />,
     },
     {
       name: t("contact.social.instagram"),
       link: t("contact.socialLinks.instagram"),
-      icon: <Instagram className="size-4.5" />,
     },
   ];
+
+  const headline = t("contact.headline", { returnObjects: true });
+  const headlineLines = Array.isArray(headline) ? headline : [headline];
+  const headlineLabel = headlineLines.join(" ");
 
   return (
     <section
       ref={contactRef}
-      className="flex flex-col items-center justify-center w-full min-h-[80vh]"
+      id="contact"
+      aria-labelledby="contact-title"
+      className="contact relative w-full px-6 py-24 scroll-mt-24 sm:px-8 md:py-28 lg:px-16"
     >
-      <div className="w-full space-y-10">
-        <div className="px-4 text-center md:px-0">
-          <motion.p
-            className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.6, ease: easeOut }}
-          >
-            {t("contact.label")}
-          </motion.p>
-          <motion.h2
-            className="text-5xl font-bold text-white md:text-5xl font-space"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-          >
-            {t("contact.title")}
-          </motion.h2>
-          <p className="max-w-xl mx-auto mt-4 text-base leading-6 tracking-wide text-neutral-300">
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        aria-hidden="true"
+      >
+        <div className="absolute h-72 w-72 rounded-full blur-2xl left-[4%] top-24 bg-[radial-gradient(circle,rgba(34,211,238,0.1),transparent_65%)]" />
+        <div className="absolute w-80 h-80 rounded-full blur-2xl right-[2%] bottom-10 bg-[radial-gradient(circle,rgba(255,208,161,0.07),transparent_65%)]" />
+      </div>
+
+      <div className="relative max-w-6xl mx-auto">
+        <header className="border-b pb-7 border-white/10 md:flex md:items-end md:justify-between md:gap-10">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
+              {t("contact.label")}
+            </p>
+            <h2
+              id="contact-title"
+              className="name-glow text-cosmic mt-3 font-space text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[0.95] tracking-[-0.03em]"
+              aria-label={headlineLabel}
+            >
+              {headlineLines.map((line, index) => (
+                <span
+                  key={`${line}-${index}`}
+                  className="contact__headline-line"
+                  aria-hidden="true"
+                >
+                  {line}
+                  {index < headlineLines.length - 1 ? " " : null}
+                </span>
+              ))}
+            </h2>
+          </div>
+
+          <p className="max-w-xs mt-4 text-sm leading-relaxed md:text-right text-star-muted md:mt-0">
             {t("contact.desc")}
           </p>
-        </div>
-        <EmailCopy email={t("contact.email")} />
-        <div className="flex items-center justify-center w-full ">
-          <div
-            className="w-3/4 md:w-1/2 xl:w-[30%] 
-            grid grid-cols-2 gap-2 px-6 py-4 md:grid-cols-3"
-          >
-            {socialMedia.map((media, index) => (
-              <CardSocialMedia key={index} media={media} />
-            ))}
-          </div>
-        </div>
-        <div className="flex items-center justify-center gap-1 text-center">
-          <MapPin className="size-3 text-cyan-300" />
-          <span className="text-xs">{t("contact.location")}</span>
+        </header>
+
+        <div className="contact__body">
+          <EmailCopy email={t("contact.email")} />
+
+          <nav className="contact__socials" aria-label={t("contact.socialLabel")}>
+            <ul className="contact__social-list">
+              {socialMedia.map((media) => (
+                <li key={media.name}>
+                  <CardSocialMedia media={media} />
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </section>

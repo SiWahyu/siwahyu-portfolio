@@ -1,35 +1,98 @@
 import { useEffect, useState } from "react";
-import { Rocket } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+const RADIUS = 20;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const ScrollToTop = () => {
+  const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => setIsVisible(window.scrollY > 400);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const scrollTop = window.scrollY;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      setIsVisible(scrollTop > 400);
+      setProgress(maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0);
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
+
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
 
   return (
     <button
       type="button"
-      aria-label="Scroll ke atas"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`glass-card group fixed bottom-6 right-6 z-50 rounded-full p-[1.5px] transition-all duration-300 ${
+      aria-label={t("footer.backToTop")}
+      aria-hidden={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
+      onClick={scrollToTop}
+      className={`group fixed bottom-5 right-5 z-40 grid size-11 place-items-center rounded-full bg-space-void/80 text-star-muted shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-md transition-[opacity,transform,color,background-color] duration-200 ease-out hover:bg-space-deep/90 hover:text-aurora focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 motion-reduce:transition-none md:bottom-6 md:right-6 ${
         isVisible
           ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-3 opacity-0"
+          : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >
-      <div className="rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-fuchsia-500 p-[1.5px]">
-        <div className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-cyan-500 via-blue-600 to-fuchsia-600 shadow-[0_0_18px_rgba(34,211,238,0.5)] transition-shadow duration-300 group-hover:shadow-[0_0_26px_rgba(217,70,239,0.6)]">
-          <Rocket
-            strokeWidth={3}
-            className="transition-transform duration-300 -rotate-45 text-white/90 size-5 group-hover:-translate-y-1 group-hover:scale-110"
-          />
-        </div>
-      </div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 44 44"
+        className="pointer-events-none absolute inset-0 -rotate-90"
+        fill="none"
+      >
+        <circle
+          cx="22"
+          cy="22"
+          r={RADIUS}
+          stroke="rgba(255,255,255,0.14)"
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="22"
+          cy="22"
+          r={RADIUS}
+          stroke="rgba(103,232,249,0.85)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeDasharray={CIRCUMFERENCE}
+          strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
+        />
+      </svg>
+
+      <ArrowUp
+        aria-hidden="true"
+        strokeWidth={2}
+        className="relative size-4 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+      />
     </button>
   );
 };

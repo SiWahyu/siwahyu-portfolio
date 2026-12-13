@@ -260,7 +260,9 @@
     "desc": "Setiap langkah adalah proses untuk terus berkembang dan membangun karya yang bermanfaat.",
     "items": [
       {
-        "icon": "sparkles",
+        "icon": "play",
+        "year": "2020",
+        "phase": "Setelah lulus SMP",
         "period": "Setelah lulus SMP · 2020",
         "title": "Awal Mula Belajar Coding",
         "organization": "Belajar otodidak",
@@ -276,6 +278,8 @@
       },
       {
         "icon": "graduationcap",
+        "year": "2021",
+        "phase": "Rekayasa Perangkat Lunak",
         "period": "SMK Citra Negara · 2021 – 2024",
         "title": "Lulusan Rekayasa Perangkat Lunak",
         "organization": "SMK Citra Negara",
@@ -294,6 +298,8 @@
       },
       {
         "icon": "layers",
+        "year": "2024",
+        "phase": "Ujian Kompetensi",
         "period": "Ujian Kompetensi · 2024",
         "title": "Membangun Aplikasi Presensi Siswa",
         "organization": "Project UKK untuk kelulusan",
@@ -312,6 +318,8 @@
       },
       {
         "icon": "rocket",
+        "year": "2024+",
+        "phase": "Setelah lulus SMK",
         "period": "Setelah lulus SMK · Belajar",
         "title": "Mengasah Skill sebagai Web Developer",
         "organization": "Lanjut belajar & coding",
@@ -330,6 +338,8 @@
       },
       {
         "icon": "briefcase",
+        "year": "NOW",
+        "phase": "Open untuk peluang",
         "period": "Open untuk peluang",
         "title": "Mencari Pengalaman Pertama di Dunia Kerja",
         "organization": "Magang / Junior / Fresh graduate",
@@ -348,14 +358,17 @@
     ]
   },
   "contact": {
-    "label": "Get in touch",
-    "title": "Hubungi Saya",
-    "desc": "Masih terus belajar, tapi serius dalam setiap baris kode yang saya tulis. Terbuka untuk peluang sebagai fullstack developer, kolaborasi proyek, maupun kesempatan magang di tim yang suportif.",
-    "location": "Based in Indonesia • Available Globally",
+    "label": "Kontak",
+    "headline": [
+      "Mari bangun",
+      "bersama"
+    ],
+    "desc": "Saya terbuka untuk magang, posisi junior, dan kolaborasi project. Ceritakan apa yang sedang kamu bangun.",
+    "socialLabel": "Profil sosial",
     "email": "fwahyu839@gmail.com",
     "social": {
-      "github": "Github",
-      "linkedin": "Linkedin",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
       "instagram": "Instagram"
     },
     "socialLinks": {
@@ -366,15 +379,16 @@
   },
   "footer": {
     "name": "Wahyu Firman",
-    "copyright": "Copyright",
+    "socialLabel": "Tautan sosial",
+    "backToTop": "Kembali ke atas",
     "social": {
-      "github": "Github",
-      "linkedin": "Linkedin",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
       "email": "Email"
     }
   },
   "copyButton": {
-    "copy": "Copy",
-    "copied": "Copied"
+    "copy": "Salin alamat",
+    "copied": "Alamat disalin"
   }
 }

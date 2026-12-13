@@ -1,0 +1,9 @@
+.footer__socials {
+  padding-right: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1359px) {
+  .footer__socials {
+    padding-right: 4rem;
+  }
+}

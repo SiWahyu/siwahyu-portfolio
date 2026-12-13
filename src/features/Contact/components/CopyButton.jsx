@@ -1,43 +1,70 @@
-"use client";
-
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
-const CopyButton = ({
-  text,
-  className,
-  variant = "outline",
-}) => {
+const CopyButton = ({ text, className }) => {
   const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef(null);
   const { t } = useTranslation();
 
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch (err) {
-      console.error("Gagal copy:", err);
+    let copiedSuccessfully = false;
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copiedSuccessfully = true;
+      } catch {
+        copiedSuccessfully = false;
+      }
     }
+
+    if (!copiedSuccessfully) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      copiedSuccessfully = document.execCommand("copy");
+      textarea.remove();
+    }
+
+    if (!copiedSuccessfully) {
+      console.error("Unable to copy email address.");
+      return;
+    }
+
+    setCopied(true);
+
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => setCopied(false), 3000);
   };
 
   return (
-    <Button
+    <button
       type="button"
-      variant={variant}
       onClick={handleCopy}
-      className={cn("transition-colors rounded-4xl", className)}
+      className={cn("copy-button", className)}
+      data-copied={copied ? "true" : undefined}
     >
       {copied ? (
-        <Check className="w-4 h-4 text-emerald-500" />
+        <Check className="size-4" aria-hidden="true" />
       ) : (
-        <Copy className="w-4 h-4" />
+        <Copy className="size-4" aria-hidden="true" />
       )}
-      {t("copyButton.copy")}
-    </Button>
+      <span aria-live="polite">
+        {copied ? t("copyButton.copied") : t("copyButton.copy")}
+      </span>
+    </button>
   );
 };
 

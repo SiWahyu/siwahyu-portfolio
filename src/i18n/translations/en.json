@@ -260,7 +260,9 @@
     "desc": "Every step is a process of continuous growth and building work that matters.",
     "items": [
       {
-        "icon": "sparkles",
+        "icon": "play",
+        "year": "2020",
+        "phase": "After Junior High",
         "period": "After Junior High · 2020",
         "title": "The Beginning of Learning to Code",
         "organization": "Self-taught learning",
@@ -276,6 +278,8 @@
       },
       {
         "icon": "graduationcap",
+        "year": "2021",
+        "phase": "Software Engineering",
         "period": "SMK Citra Negara · 2021 – 2024",
         "title": "Graduate of Software Engineering",
         "organization": "SMK Citra Negara",
@@ -294,6 +298,8 @@
       },
       {
         "icon": "layers",
+        "year": "2024",
+        "phase": "Competency Exam",
         "period": "Competency Exam · 2024",
         "title": "Building a Student Attendance App",
         "organization": "Final project for graduation (UKK)",
@@ -312,6 +318,8 @@
       },
       {
         "icon": "rocket",
+        "year": "2024+",
+        "phase": "After Graduation",
         "period": "After Graduation · Learning",
         "title": "Sharpening Skills as a Web Developer",
         "organization": "Continuous learning & coding",
@@ -330,6 +338,8 @@
       },
       {
         "icon": "briefcase",
+        "year": "NOW",
+        "phase": "Open for opportunities",
         "period": "Open for opportunities",
         "title": "Looking for My First Work Experience",
         "organization": "Intern / Junior / Fresh graduate",
@@ -348,33 +358,37 @@
     ]
   },
   "contact": {
-    "label": "Get in touch",
-    "title": "Contact Me",
-    "desc": "Still learning, but serious with every line of code I write. Open to opportunities as a fullstack developer, project collaborations, or internship slots in a supportive team.",
-    "location": "Based in Indonesia • Available Globally",
+    "label": "Contact",
+    "headline": [
+      "Let's build",
+      "together"
+    ],
+    "desc": "I'm open to internships, junior roles, and project collaborations. Tell me what you're building.",
+    "socialLabel": "Social profiles",
     "email": "fwahyu839@gmail.com",
     "social": {
-      "github": "Github",
-      "linkedin": "Linkedin",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
       "instagram": "Instagram"
     },
     "socialLinks": {
       "github": "https://github.com/SiWahyu",
-      "linkedin": "https://www.linkedin.com",
+      "linkedin": "https://www.linkedin.com/in/wahyu-firman-b0b998407/",
       "instagram": "https://www.instagram.com/si_yuu.4/"
     }
   },
   "footer": {
     "name": "Wahyu Firman",
-    "copyright": "Copyright",
+    "socialLabel": "Social links",
+    "backToTop": "Back to top",
     "social": {
-      "github": "Github",
-      "linkedin": "Linkedin",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
       "email": "Email"
     }
   },
   "copyButton": {
-    "copy": "Copy",
-    "copied": "Copied"
+    "copy": "Copy address",
+    "copied": "Address copied"
   }
 }

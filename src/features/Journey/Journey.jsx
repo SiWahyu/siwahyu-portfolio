@@ -1,10 +1,8 @@
-import { useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import {
   Award,
   BookOpen,
   Briefcase,
-  CalendarDays,
-  Check,
   Code2,
   Database,
   Flag,
@@ -13,18 +11,19 @@ import {
   Layers,
   Lightbulb,
   Palette,
+  Play,
   Rocket,
   Sparkles,
   Target,
   Users,
   Zap,
 } from "lucide-react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { easeOut, viewport } from "@/lib/motion";
 import { useTranslation } from "react-i18next";
+import "./journey.css";
 
 const iconMap = {
   sparkles: Sparkles,
+  play: Play,
   code2: Code2,
   layers: Layers,
   rocket: Rocket,
@@ -42,158 +41,202 @@ const iconMap = {
   palette: Palette,
 };
 
-function MarkerDot({
-  Icon,
-  position = "top",
-  size = 17,
-  progress,
-  start,
-  end,
-}) {
-  const active = useTransform(progress, [start, end], [0, 1]);
-
-  const scale = useTransform(active, [0, 1], [0.88, 1.08]);
-  const color = useTransform(active, [0, 1], ["#94a3b8", "#67e8f9"]);
-  const borderColor = useTransform(
-    active,
-    [0, 1],
-    ["rgba(148,163,184,0.3)", "rgba(103,232,238,0.9)"],
-  );
-  const boxShadow = useTransform(
-    active,
-    [0, 1],
-    [
-      "0 0 0px rgba(34,211,238,0)",
-      "0 0 26px rgba(34,211,238,0.65), 0 0 6px rgba(34,211,238,0.9)",
-    ],
-  );
-
-  return (
-    <motion.span
-      initial={false}
-      style={{ scale, color, borderColor, boxShadow }}
-      className={`absolute left-4 z-20 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-full border border-[#090b12] bg-[#090b12] md:left-1/2 md:-translate-x-1/2 ${
-        position === "top" ? "top-0" : "bottom-0"
-      }`}
-    >
-      <Icon size={size} />
-    </motion.span>
-  );
-}
-
 export default function Journey({ journeyRef }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const journey = t("journey.items", { returnObjects: true });
   const total = journey.length;
-  const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 0.8", "end 0.35"],
-  });
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 25,
-    restDelta: 0.001,
-  });
+  const itemRefs = useRef([]);
+
+  useEffect(() => {
+    const entries = itemRefs.current.filter(Boolean);
+
+    if (!entries.length) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      entries.forEach((entry) => {
+        entry.dataset.reveal = "shown";
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (records) => {
+        records.forEach((record) => {
+          if (!record.isIntersecting) return;
+
+          record.target.dataset.reveal = "shown";
+          observer.unobserve(record.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    entries.forEach((entry) => observer.observe(entry));
+
+    return () => observer.disconnect();
+  }, [total, i18n.language]);
+
+  useLayoutEffect(() => {
+    const entries = itemRefs.current.filter(Boolean);
+
+    if (!entries.length) return;
+
+    let activeIndex = null;
+    let frame = 0;
+
+    const applyState = (nextActive) => {
+      entries.forEach((entry, index) => {
+        let lineState = "upcoming";
+
+        if (index < nextActive - 1) {
+          lineState = "reached";
+        } else if (index === nextActive - 1) {
+          lineState = "active";
+        }
+
+        entry.dataset.line = lineState;
+
+        if (index === nextActive) {
+          entry.dataset.active = "true";
+        } else {
+          delete entry.dataset.active;
+        }
+      });
+    };
+
+    const measure = () => {
+      frame = 0;
+
+      const trigger = window.innerHeight * 0.55;
+      let nextActive = -1;
+
+      entries.forEach((entry, index) => {
+        const node = entry.querySelector(".journey__node-ring");
+
+        if (!node) return;
+
+        const rect = node.getBoundingClientRect();
+
+        if (rect.top + rect.height * 0.5 <= trigger) {
+          nextActive = index;
+        }
+      });
+
+      if (nextActive === activeIndex) return;
+
+      activeIndex = nextActive;
+      applyState(nextActive);
+    };
+
+    const schedule = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(measure);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    measure();
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [total, i18n.language]);
 
   return (
-    <section ref={journeyRef} className="relative px-6 py-24 sm:px-6 md:py-32">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          className="mb-16 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewport}
-          transition={{ duration: 0.6, ease: easeOut }}
-        >
-          <div className="grid px-4 md:grid-cols-2 md:flex-row md:justify-center md:px-0">
-            <div className="flex flex-col text-start">
-              <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
-                {t("journey.label")}
-              </p>
-              <h2 className="text-5xl font-bold text-white font-space md:text-5xl ">
-                {t("journey.title")}
-              </h2>
-            </div>
-            <p className="max-w-xl mx-auto mt-4 text-base leading-6 tracking-wide text-start place-self-end text-neutral-300 ">
-              {t("journey.desc")}
+    <section
+      ref={journeyRef}
+      id="journey"
+      aria-labelledby="journey-title"
+      className="journey relative w-full px-6 py-24 scroll-mt-24 sm:px-8 md:py-28 lg:px-16"
+    >
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        aria-hidden="true"
+      >
+        <div className="absolute h-72 w-72 rounded-full blur-2xl left-[4%] top-24 bg-[radial-gradient(circle,rgba(34,211,238,0.1),transparent_65%)]" />
+        <div className="absolute w-80 h-80 rounded-full blur-2xl right-[2%] bottom-10 bg-[radial-gradient(circle,rgba(255,208,161,0.07),transparent_65%)]" />
+      </div>
+
+      <div className="relative max-w-6xl mx-auto">
+        <header className="border-b pb-7 border-white/10 md:flex md:items-end md:justify-between md:gap-10">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">
+              {t("journey.label")}
             </p>
+            <h2
+              id="journey-title"
+              className="name-glow text-cosmic mt-3 font-space text-[clamp(3rem,9vw,6.25rem)] font-bold leading-[0.92] tracking-[-0.03em]"
+            >
+              {t("journey.title")}
+            </h2>
           </div>
-        </motion.div>
-        <div ref={timelineRef} className="relative">
-          <div className="absolute w-1 top-5 bottom-5 left-4 rounded-full bg-white/20 shadow-[0_0_8px_rgba(255,255,255,0.15)] md:left-1/2 md:-translate-x-1/2" />
-          <motion.div
-            style={{ scaleY: progress }}
-            className="absolute bottom-5 left-4 top-5 z-[1] w-1 origin-top rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-violet-500 shadow-[0_0_10px_rgba(34,211,238,0.7),0_0_24px_rgba(34,211,238,0.45)] md:left-1/2 md:-translate-x-1/2"
-          />
-          <div className="space-y-10 md:space-y-16">
-            {journey.map((item, index) => {
-              const Marker = iconMap[item.icon] ?? Sparkles;
-              return (
-                <article
-                  key={index}
-                  className={`relative grid pl-16 md:grid-cols-2 md:pl-0 ${
-                    index % 2 === 0 ? "md:pr-[4.5rem]" : "md:pl-[4.5rem]"
-                  }`}
-                >
-                  <MarkerDot
-                    Icon={Marker}
-                    position="top"
-                    progress={progress}
-                    start={Math.max(0, index / total)}
-                    end={Math.min(1, (index + 1) / total)}
-                  />
-                  <div
-                    className={`${index % 2 === 0 ? "md:col-start-1" : "md:col-start-2"} group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.015] p-6 shadow-2xl backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-cyan-300/50 sm:p-7`}
-                  >
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent opacity-60" />
-                    <span className="mb-5 inline-flex rounded-full border border-cyan-300/15 bg-cyan-300/[0.06] px-3 py-1 font-mono text-xs text-cyan-200">
-                      0{index + 1} · {item.period}
-                    </span>
-                    <h3 className="text-xl font-bold text-white font-space">
-                      {item.title}
-                    </h3>
-                    <div className="flex items-center gap-2 mt-4 text-sm text-sky-300">
-                      <CalendarDays size={16} />
-                      <span>{item.organization}</span>
+          <p className="max-w-xs mt-4 text-sm leading-relaxed md:text-right text-star-muted md:mt-0">
+            {t("journey.desc")}
+          </p>
+        </header>
+
+        <ol className="journey__trail">
+          {journey.map((item, index) => {
+            const Icon = iconMap[item.icon] ?? Sparkles;
+            const side = index % 2 === 0 ? "left" : "right";
+            const isCurrent = index === total - 1;
+
+            return (
+              <li
+                key={item.year}
+                ref={(node) => {
+                  itemRefs.current[index] = node;
+                }}
+                className="journey__entry"
+                data-side={side}
+                data-current={isCurrent ? "true" : undefined}
+                data-reveal="pending"
+              >
+                <article className="journey__content">
+                  <div className="journey__top">
+                    <div className="journey__year">
+                      <span className="journey__year-num">{item.year}</span>
                     </div>
-                    <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-200">
-                      {item.points.map((point) => (
-                        <li key={point} className="flex gap-2.5">
-                          <Check
-                            className="mt-1 text-blue-400 shrink-0"
-                            size={16}
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-2 pt-5 mt-6 border-t border-white/10">
-                      {item.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-white/10 bg-white/[0.035] px-2.5 py-1 font-mono text-xs text-sky-200"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+
+                    <div className="journey__meta">
+                      <span className="journey__phase">{item.phase}</span>
+                      <span className="journey__org">{item.organization}</span>
                     </div>
                   </div>
+
+                  <h3 className="journey__title">{item.title}</h3>
+
+                  <ul className="journey__points">
+                    {item.points.map((point) => (
+                      <li key={point}>
+                        <span
+                          className="journey__bullet"
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <ul className="journey__tech">
+                    {item.tech.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
                 </article>
-              );
-            })}
-          </div>
-          <div className="relative h-16 -mt-14">
-            <MarkerDot
-              Icon={Rocket}
-              position="bottom"
-              size={17}
-              progress={progress}
-              start={1}
-              end={1.5}
-            />
-          </div>
-        </div>
+
+                <span className="journey__node" aria-hidden="true">
+                  <span className="journey__node-ring">
+                    <Icon size={isCurrent ? 19 : 16} strokeWidth={1.7} />
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
