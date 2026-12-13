@@ -82,18 +82,14 @@
     "title": "My Projects",
     "desc": "Every project is a space to turn ideas into real solutions and sharpen skills with each line of code.",
     "badge": {
-      "buildType": "Build type",
-      "stage": "Stage",
       "completed": "Completed",
       "inProgress": "In development",
-      "sourceCode": "Explore source code"
+      "sourceCode": "View source"
     },
     "ui": {
-      "mission": "Mission",
-      "archive": "Mission archive",
-      "payload": "Tech payload",
+      "stack": "Tech stack",
+      "allProjects": "All projects",
       "liveDemo": "Live demo",
-      "screens": "screens",
       "previous": "Previous image",
       "next": "Next image",
       "close": "Close preview",

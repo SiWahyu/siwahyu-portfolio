@@ -14,7 +14,7 @@ const AboutText = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={viewport}
         transition={{ duration: 0.75, ease: easeOut }}
-        className="text-pretty font-space text-[clamp(1.45rem,2.5vw,2.15rem)] font-medium leading-[1.3] text-star-ink"
+        className="text-pretty font-space text-[clamp(1.1rem,1.8vw,1.5rem)] font-medium leading-[1.3] text-star-ink"
       >
         {t("about.desc")}
       </motion.p>

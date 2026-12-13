@@ -50,3 +50,14 @@ export const cardReveal = {
     transition: { duration: 0.6, ease: easeOut },
   },
 };
+
+export const revealUp = (reduce, delay = 0, distance = 18, duration = 0.7) => ({
+  initial: reduce ? { opacity: 0 } : { opacity: 0, y: distance },
+  whileInView: { opacity: 1, y: 0 },
+  viewport,
+  transition: {
+    duration: reduce ? 0.25 : duration,
+    ease: easeOut,
+    delay: reduce ? 0 : delay,
+  },
+});

@@ -78,22 +78,18 @@
     }
   },
   "project": {
-    "label": "What I've built",
+    "label": "Yang sudah saya bangun",
     "title": "Project Saya",
     "desc": "Setiap project adalah wadah untuk mengubah ide menjadi solusi nyata dan mengasah kemampuan di setiap baris kode.",
     "badge": {
-      "buildType": "Build type",
-      "stage": "Stage",
       "completed": "Selesai",
       "inProgress": "Dalam pengembangan",
-      "sourceCode": "Explore source code"
+      "sourceCode": "Lihat source"
     },
     "ui": {
-      "mission": "Misi",
-      "archive": "Arsip misi",
-      "payload": "Teknologi",
+      "stack": "Teknologi",
+      "allProjects": "Semua project",
       "liveDemo": "Demo langsung",
-      "screens": "tangkapan",
       "previous": "Gambar sebelumnya",
       "next": "Gambar berikutnya",
       "close": "Tutup pratinjau",

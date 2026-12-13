@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Github } from "lucide-react";
 import { easeOut, viewport } from "@/lib/motion";
@@ -24,92 +25,55 @@ const resolveImages = (names = []) =>
     .map((name) => projectImages[`../../assets/projects/${name}`])
     .filter(Boolean);
 
-const pad = (value) => String(value).padStart(2, "0");
-
-function MissionLinks({ project, compact = false }) {
+function ProjectActions({ project }) {
   const { t } = useTranslation();
   const demo = project.demo ?? project.live ?? null;
 
   return (
-    <div
-      className={`mission-actions${compact ? " mission-actions--compact" : ""}`}
-    >
-      {compact ? (
-        <a
-          className="mission-link"
-          href={project.link}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github size={15} aria-hidden="true" />
-          <span>{t("project.badge.sourceCode")}</span>
-          <ArrowUpRight
-            className="mission-action__arrow"
-            size={13}
-            aria-hidden="true"
-          />
-        </a>
-      ) : (
-        <a
-          className="mission-btn mission-btn--primary"
-          href={project.link}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span className="mission-btn__glyph" aria-hidden="true">
-            <Github size={20} />
-          </span>
-          <span className="mission-btn__label">
-            {t("project.badge.sourceCode")}
-          </span>
-        </a>
-      )}
+    <div className="project__actions">
+      <a
+        className="project__action"
+        href={project.link}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <Github size={15} aria-hidden="true" />
+        <span>{t("project.badge.sourceCode")}</span>
+        <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
 
       {demo ? (
         <a
-          className={compact ? "mission-link" : "mission-btn mission-btn--ghost"}
+          className="project__action"
           href={demo}
           target="_blank"
           rel="noreferrer"
         >
           <span>{t("project.ui.liveDemo")}</span>
-          <ArrowUpRight
-            className="mission-action__arrow"
-            size={compact ? 13 : 15}
-            aria-hidden="true"
-          />
+          <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       ) : null}
-    </div>
-  );
-}
-
-function MissionTech({ tech = [], variant = "featured", showLabel = false }) {
-  const { t } = useTranslation();
-
-  return (
-    <div className={`mission-tech mission-tech--${variant}`}>
-      {showLabel ? (
-        <span className="mission-tech__label">{t("project.ui.payload")}</span>
-      ) : null}
-      <ul className="mission-tech__list">
-        {tech.map((item) => (
-          <li key={item} className="mission-chip">
-            {item}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
 
 export default function Project({ projectRef }) {
   const { t } = useTranslation();
+  const reduce = useReducedMotion();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
   const projects = t("project.items", { returnObjects: true })
     .map((project) => ({ ...project, images: resolveImages(project.images) }))
     .reverse();
 
-  const [featured, ...supporting] = projects;
+  const selected = projects[selectedIndex] ?? projects[0];
+
+  if (!selected) return null;
+
+  const statusLabel =
+    selected.status === "completed"
+      ? t("project.badge.completed")
+      : t("project.badge.inProgress");
 
   return (
     <section
@@ -150,146 +114,96 @@ export default function Project({ projectRef }) {
           </p>
         </motion.header>
 
-        {featured ? (
-          <motion.article
-            className="mission-featured"
-            aria-label={featured.name}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.08 }}
-          >
-            <div className="mission-featured__media">
-              <span className="mission-orbit mission-orbit--a" aria-hidden="true" />
-              <span className="mission-orbit mission-orbit--b" aria-hidden="true" />
-              <div className="mission-viewport mission-viewport--featured">
-                <MissionMedia
-                  images={featured.images}
-                  name={featured.name}
-                  variant="featured"
-                  autoAdvance
-                />
-              </div>
-              <img
-                className="mission-crew"
-                src="/images/amongus/amongus_cyan.png"
-                alt=""
-                width={96}
-                height={125}
-                draggable="false"
-                aria-hidden="true"
-              />
-            </div>
+        <div className="project__explorer">
+          <div className="project__stage">
+            <MissionMedia
+              key={selectedIndex}
+              images={selected.images}
+              name={selected.name}
+              variant="featured"
+            />
+          </div>
 
-            <div className="mission-featured__info">
-              <div className="mission-featured__eyebrow">
-                <span className="mission-featured__code">
-                  M—{pad(1)}
-                </span>
-                <span className="mission-featured__sep" aria-hidden="true" />
-                <span className="mission-featured__cat">
-                  {featured.category}
-                </span>
-              </div>
-
-              <h3 className="mission-featured__title">{featured.name}</h3>
-              <p className="mission-featured__desc">{featured.deskrip}</p>
-
-              <MissionTech
-                tech={featured.tech}
-                variant="featured"
-                showLabel
-              />
-
-              <MissionLinks project={featured} />
-            </div>
-          </motion.article>
-        ) : null}
-
-        {supporting.length ? (
-          <div className="mission-archive">
-            <div className="mission-archive__head">
-              <p className="mission-archive__label">
-                {t("project.ui.archive")}
-              </p>
-              <span className="mission-archive__rule" aria-hidden="true" />
-              <span className="mission-archive__count">
-                {pad(supporting.length)}
-              </span>
-            </div>
-
-            <div className="mission-trail">
-              {supporting.map((project, index) => {
-                const order = index + 2;
-                const nodeStatus =
-                  project.status === "completed" ? "complete" : "progress";
-
-                return (
-                  <motion.article
-                    key={project.name}
-                    className="mission-row"
-                    data-flip={index % 2 === 1 ? "true" : undefined}
-                    aria-label={project.name}
-                    initial={{ opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={viewport}
-                    transition={{
-                      duration: 0.55,
-                      ease: easeOut,
-                      delay: Math.min(index * 0.06, 0.2),
-                    }}
+          <div className="project__panel">
+            <div
+              className="project__details"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <motion.div
+                key={selectedIndex}
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduce ? 0 : 0.35, ease: easeOut }}
+              >
+                <div className="project__meta">
+                  <span className="project__category">{selected.category}</span>
+                  <span
+                    className="project__status"
+                    data-status={selected.status}
                   >
-                    <span
-                      className="mission-rail-node"
-                      data-status={nodeStatus}
-                      aria-hidden="true"
-                    >
-                      <span />
-                    </span>
-                    <span
-                      className="mission-branch"
-                      data-status={nodeStatus}
-                      aria-hidden="true"
-                    />
+                    {statusLabel}
+                  </span>
+                </div>
 
-                    <div className="mission-row__panel">
-                      <div className="mission-row__media">
-                        <div className="mission-viewport mission-viewport--thumb">
-                          <MissionMedia
-                            images={project.images}
-                            name={project.name}
-                            variant="thumb"
+                <h3 className="project__title">{selected.name}</h3>
+                <p className="project__desc">{selected.deskrip}</p>
+
+                <div className="project__stack">
+                  <p className="project__stack-label">
+                    {t("project.ui.stack")}
+                  </p>
+                  <p className="project__stack-list">
+                    {selected.tech.join(", ")}
+                  </p>
+                </div>
+
+                <ProjectActions project={selected} />
+              </motion.div>
+            </div>
+
+            <div className="project__index">
+              <p className="project__index-label">
+                {t("project.ui.allProjects")}
+              </p>
+              <ul className="project__index-list">
+                {projects.map((project, index) => {
+                  const active = index === selectedIndex;
+
+                  return (
+                    <li key={index} className="project__index-item">
+                      <button
+                        type="button"
+                        className="project__index-button"
+                        data-active={active}
+                        aria-pressed={active}
+                        onClick={() => setSelectedIndex(index)}
+                      >
+                        <span className="project__index-thumb">
+                          <img
+                            src={project.images[0]}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
                           />
-                        </div>
-                      </div>
-
-                      <div className="mission-row__body">
-                        <div className="mission-row__eyebrow">
-                          <span className="mission-row__code">
-                            {pad(order)}
+                        </span>
+                        <span className="project__index-copy">
+                          <span className="project__index-name">
+                            {project.name}
                           </span>
-                          <span className="mission-row__cat">
+                          <span className="project__index-cat">
                             {project.category}
                           </span>
-                        </div>
-
-                        <h3 className="mission-row__title">{project.name}</h3>
-                        <p className="mission-row__desc">{project.deskrip}</p>
-
-                        <MissionTech
-                          tech={project.tech}
-                          variant="row"
-                        />
-
-                        <MissionLinks project={project} compact />
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
-        ) : null}
+        </div>
       </div>
     </section>
   );
