@@ -16,6 +16,7 @@ import Contact from "./features/Contact/Contact";
 import Journey from "./features/Journey/Journey";
 import PlayMusic from "./components/PlayMusic";
 import { ThemeProvider } from "./components/ThemeProvider";
+import SmoothScroll from "./components/SmoothScroll";
 import AppLayout from "./layouts/AppLayout";
 import Footer from "./features/Footer/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -63,33 +64,35 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-        <PlayMusic />
-        <AppLayout>
-          <Navbar
-            aboutRef={aboutRef}
-techRef={techRef}
-            heroRef={heroRef}
-            projectRef={projectRef}
-            journeyRef={journeyRef}
-            contactRef={contactRef}
-            activeSection={activeSection}
-            setActiveSection={setActiveSection}
-          />
-          <Hero
-            aboutRef={aboutRef}
-            heroRef={heroRef}
-            projectRef={projectRef}
-          />
-          <About aboutRef={aboutRef} />
-          <Tech techRef={techRef} />
-          <Project projectRef={projectRef} />
-          <Journey journeyRef={journeyRef} />
-          <Contact contactRef={contactRef} />
-          <Footer />
-          <ScrollToTop />
-        </AppLayout>
-      </ThemeProvider>
+      <SmoothScroll>
+        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+          <PlayMusic />
+          <AppLayout>
+            <Navbar
+              aboutRef={aboutRef}
+              techRef={techRef}
+              heroRef={heroRef}
+              projectRef={projectRef}
+              journeyRef={journeyRef}
+              contactRef={contactRef}
+              activeSection={activeSection}
+              setActiveSection={setActiveSection}
+            />
+            <Hero
+              aboutRef={aboutRef}
+              heroRef={heroRef}
+              projectRef={projectRef}
+            />
+            <About aboutRef={aboutRef} />
+            <Tech techRef={techRef} />
+            <Project projectRef={projectRef} />
+            <Journey journeyRef={journeyRef} />
+            <Contact contactRef={contactRef} />
+            <Footer />
+            <ScrollToTop />
+          </AppLayout>
+        </ThemeProvider>
+      </SmoothScroll>
     </MotionConfig>
   );
 }

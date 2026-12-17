@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useScrollTo } from "@/hooks/useScrollTo";
 
 const RADIUS = 20;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const ScrollToTop = () => {
   const { t } = useTranslation();
+  const scrollTo = useScrollTo();
   const [isVisible, setIsVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -40,14 +42,7 @@ const ScrollToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    window.scrollTo({
-      top: 0,
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
+    scrollTo(0);
   };
 
   return (

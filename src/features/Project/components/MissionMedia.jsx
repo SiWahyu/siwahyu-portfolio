@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Images, Maximize2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const ease = [0.23, 1, 0.32, 1];
 
@@ -19,6 +20,7 @@ export default function MissionMedia({
   const [hovered, setHovered] = useState(false);
   const closeRef = useRef(null);
   const triggerRef = useRef(null);
+  useScrollLock(open);
 
   const total = images.length || 1;
   const hasMultiple = images.length > 1;
@@ -47,8 +49,6 @@ export default function MissionMedia({
 
   useEffect(() => {
     if (!open) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const trigger = triggerRef.current;
 
     const onKey = (event) => {
@@ -63,7 +63,6 @@ export default function MissionMedia({
     return () => {
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = previousOverflow;
       trigger?.focus?.({ preventScroll: true });
     };
   }, [open, go]);

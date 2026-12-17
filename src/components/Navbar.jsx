@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import LanguageToggle from "./LanguageToggle";
 import { easeOut } from "@/lib/motion";
+import { useScrollTo } from "@/hooks/useScrollTo";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const MENU_ITEMS = ["Home", "About", "Tech", "Project", "Journey", "Contact"];
 const DESKTOP_QUERY = "(min-width: 768px)";
@@ -42,6 +44,8 @@ export default function Navbar({
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { t } = useTranslation();
+  const scrollTo = useScrollTo();
+  useScrollLock(isOpen);
 
   const sections = {
     Home: heroRef,
@@ -76,30 +80,22 @@ export default function Navbar({
     return () => media.removeEventListener("change", onChange);
   }, []);
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isOpen]);
-
   const handleNavigate = (name) => {
     const ref = sections[name];
     const wasOpen = isOpen;
+    const target = ref?.current;
 
     setIsOpen(false);
     setActiveSection(name);
 
-    if (!ref?.current) return;
+    if (!target) return;
 
     if (wasOpen) {
       window.setTimeout(() => {
-        ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        scrollTo(target);
       }, 180);
     } else {
-      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollTo(target);
     }
   };
 

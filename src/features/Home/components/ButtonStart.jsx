@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Rocket } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useScrollTo } from "@/hooks/useScrollTo";
 
 const ButtonStart = ({ aboutRef }) => {
   const [launched, setLaunched] = useState(false);
   const { t } = useTranslation();
+  const scrollTo = useScrollTo();
 
   const handleStartButton = () => {
     setLaunched(true);
-    aboutRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollTo(aboutRef);
     window.setTimeout(() => setLaunched(false), 1200);
   };
 

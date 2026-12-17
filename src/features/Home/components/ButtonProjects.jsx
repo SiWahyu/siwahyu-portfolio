@@ -1,11 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useScrollTo } from "@/hooks/useScrollTo";
 
 const ButtonProjects = ({ projectRef }) => {
   const { t } = useTranslation();
+  const scrollTo = useScrollTo();
 
   const handleClick = () => {
-    projectRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollTo(projectRef);
   };
 
   return (
